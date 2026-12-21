@@ -39,7 +39,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandData) }} />
       {/* Hero */}
       <section className="container-page grid items-stretch gap-8 pt-6 pb-16 md:grid-cols-12 md:gap-10 md:pt-8 md:pb-24">
-        <div className="order-1 md:order-2 md:col-span-7 md:flex md:justify-end">
+        <div className="order-1 md:order-2 md:col-span-6 md:flex md:justify-end">
           <div className="hero-unveil relative aspect-[1072/1424] w-full overflow-hidden bg-paper-deep md:h-[calc(100svh-8rem)] md:max-h-[820px] md:min-h-[560px] md:w-auto">
             <Image
               src={heroImage}
@@ -52,12 +52,12 @@ export default function Home() {
             />
           </div>
         </div>
-        <div className="order-2 flex flex-col justify-between gap-12 md:order-1 md:col-span-5 md:pb-2">
+        <div className="order-2 flex flex-col justify-between gap-12 md:order-1 md:col-span-6 md:pb-2">
           <p className="hero-line text-ink-soft" style={{ "--i": 0 } as React.CSSProperties}>
             Volume 1, FW26
           </p>
           <div>
-            <h1 className="display text-[clamp(2.5rem,3.9vw,3.7rem)]">
+            <h1 className="display text-[clamp(2.9rem,4.8vw,4.6rem)]">
               <span className="hero-line" style={{ "--i": 1 } as React.CSSProperties}>
                 Quiet luxury,
               </span>{" "}
@@ -105,7 +105,7 @@ export default function Home() {
       {/* Statement */}
       <section className="border-t border-line">
         <div className="container-page grid gap-8 py-20 md:grid-cols-12 md:py-32">
-          <p data-reveal className="display text-[clamp(2rem,4.2vw,3.9rem)] md:col-span-10">
+          <p data-reveal className="display text-[clamp(2.25rem,4.8vw,4.5rem)] md:col-span-10">
             Three jackets for autumn and winter, designed and constructed in Pakistan. You order each one by sending
             us a message.
           </p>
@@ -116,7 +116,7 @@ export default function Home() {
       <section id="collection" className="collection scroll-mt-20 border-t border-line">
         <div className="container-page pt-16 pb-24 md:pt-24 md:pb-40">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 data-reveal className="display text-[clamp(2.5rem,5.5vw,4.75rem)]">
+            <h2 data-reveal className="display text-[clamp(2.75rem,6.2vw,5.5rem)]">
               The jackets
             </h2>
             <p className="max-w-sm text-ink-soft">Tap a jacket for every angle.</p>
@@ -154,7 +154,7 @@ export default function Home() {
             </figcaption>
           </figure>
           <div className="flex flex-col justify-between gap-12 md:col-span-5">
-            <h2 data-reveal className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+            <h2 data-reveal className="display text-[clamp(2.75rem,5.8vw,5.25rem)]">
               Made to be looked at closely.
             </h2>
             <div className="grid grid-cols-2 gap-4 md:gap-6">
@@ -180,7 +180,7 @@ export default function Home() {
       <section id="lookbook" className="lookbook scroll-mt-16" aria-labelledby="lookbook-head">
         <div className="lookbook-pin py-16 md:py-20">
           <div className="container-page flex flex-wrap items-end justify-between gap-4">
-            <h2 id="lookbook-head" data-reveal className="display text-[clamp(2.5rem,5.5vw,4.75rem)]">
+            <h2 id="lookbook-head" data-reveal className="display text-[clamp(2.75rem,6.2vw,5.5rem)]">
               Worn, not displayed.
             </h2>
             <p className="max-w-sm text-ink-soft">From the FW26 studio shoot.</p>
@@ -216,7 +216,7 @@ export default function Home() {
             />
           </div>
           <div className="md:col-span-5">
-            <h2 data-reveal className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+            <h2 data-reveal className="display text-[clamp(2.75rem,5.8vw,5.25rem)]">
               Designed and constructed in Pakistan.
             </h2>
             <p className="mt-6 max-w-md text-lg text-ink-soft">

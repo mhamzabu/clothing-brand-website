@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
 import { SiteHeader } from "@/components/site-header";
@@ -7,11 +7,11 @@ import { SiteFooter } from "@/components/site-footer";
 import { RevealObserver } from "@/components/reveal-observer";
 import { Analytics } from "@vercel/analytics/next";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
-  axes: ["opsz"],
 });
 
 const hanken = Hanken_Grotesk({
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${hanken.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${instrument.variable} ${hanken.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a
