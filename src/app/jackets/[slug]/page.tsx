@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { INSTAGRAM_DM_URL, getJacket, jackets } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 import { JacketGallery } from "@/components/jacket-gallery";
+import { SITE_URL } from "@/data/site";
 
 export function generateStaticParams() {
   return jackets.map((j) => ({ slug: j.slug }));
@@ -26,8 +27,23 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
   if (!jacket) notFound();
   const others = jackets.filter((j) => j.slug !== jacket.slug).slice(0, 4);
 
+  const productData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${jacket.name}, ${jacket.type}`,
+    description: jacket.details.join(". ") + ".",
+    color: jacket.colour,
+    image: jacket.shots.map((s) => `${SITE_URL}${s.src.src}`),
+    url: `${SITE_URL}/jackets/${jacket.slug}`,
+    brand: { "@type": "Brand", name: "Core Courtier" },
+  };
+
   return (
     <div className={`tone-${jacket.tone} pb-20 md:pb-0`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productData).replace(/</g, "\\u003c") }}
+      />
       <div className="bg-tone-tint">
       <div className="container-page grid gap-10 pt-6 pb-16 md:grid-cols-12 md:pt-8 md:pb-24">
         <div className="md:col-span-7">

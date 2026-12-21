@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Inter_Tight } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/data/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RevealObserver } from "@/components/reveal-observer";
+import { Analytics } from "@vercel/analytics/next";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
@@ -17,7 +19,7 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clothing-brand-website-alpha.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Core Courtier — Quiet luxury, uncompromising form",
     template: "%s · Core Courtier",
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );

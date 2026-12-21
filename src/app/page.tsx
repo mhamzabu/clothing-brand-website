@@ -3,6 +3,7 @@ import Link from "next/link";
 import { INSTAGRAM_DM_URL, jackets } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 import { LoopVideo } from "@/components/loop-video";
+import { SITE_URL } from "@/data/site";
 
 import heroImage from "@/assets/campaign/hero-oxblood-woman.jpg";
 import detailCollar from "@/assets/oxblood-raglan/detail-collar-cuff.jpg";
@@ -22,9 +23,19 @@ const looks = [
 
 const stagger = ["md:mt-0", "md:mt-24", "md:mt-48"];
 
+const brandData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Core Courtier",
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.png`,
+  sameAs: ["https://www.instagram.com/corecourtier/"],
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandData) }} />
       {/* Hero */}
       <section className="container-page grid items-stretch gap-8 pt-6 pb-16 md:grid-cols-12 md:gap-10 md:pt-8 md:pb-24">
         <div className="order-1 md:order-2 md:col-span-7 md:flex md:justify-end">
