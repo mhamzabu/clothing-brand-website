@@ -16,10 +16,10 @@ import lookSunglasses from "@/assets/navy-wool-bomber/sunglasses-portrait.jpg";
 import lookBag from "@/assets/black-raglan-bomber/front-with-bag.jpg";
 
 const looks = [
-  { src: lookPortrait, alt: "Model looking back over the raised collar of The Regent", name: "The Regent" },
-  { src: lookFull, alt: "Full-length look with The Baron and wide light-wash jeans", name: "The Baron" },
-  { src: lookSunglasses, alt: "Portrait in sunglasses wearing The Admiral", name: "The Admiral" },
-  { src: lookBag, alt: "The Baron worn with a holdall", name: "The Baron" },
+  { src: lookPortrait, alt: "Model looking back over the raised collar of The Regent", name: "The Regent", slug: "the-regent" },
+  { src: lookFull, alt: "Full-length look with The Baron and wide light-wash jeans", name: "The Baron", slug: "the-baron" },
+  { src: lookSunglasses, alt: "Portrait in sunglasses wearing The Admiral", name: "The Admiral", slug: "the-admiral" },
+  { src: lookBag, alt: "The Baron worn with a holdall", name: "The Baron", slug: "the-baron" },
 ];
 
 const stagger = ["md:mt-0", "md:mt-24", "md:mt-48"];
@@ -151,7 +151,9 @@ export default function Home() {
               />
             </div>
             <figcaption className="mt-4 text-paper/75">
-              <span className="display name-italic text-lg text-paper">The Regent</span>, a collar cut to stand up on
+              <Link href="/jackets/the-regent" className="link-quiet display name-italic text-lg text-paper">
+                The Regent
+              </Link>, a collar cut to stand up on
               its own.
             </figcaption>
           </figure>
@@ -169,7 +171,12 @@ export default function Home() {
                     <Image src={d.src} alt={d.alt} fill placeholder="blur" sizes="(min-width: 768px) 20vw, 50vw" className="object-cover" />
                   </div>
                   <figcaption className="mt-3 text-sm text-paper/75">
-                    <span className="display name-italic text-base text-paper">{d.name}</span>, {d.text}
+                    <Link
+                      href={`/jackets/${d.name.toLowerCase().replace(" ", "-")}`}
+                      className="link-quiet display name-italic text-base text-paper"
+                    >
+                      {d.name}
+                    </Link>, {d.text}
                   </figcaption>
                 </figure>
               ))}
@@ -199,7 +206,11 @@ export default function Home() {
                 <div className="relative aspect-[3/4] h-[min(60svh,540px)] overflow-hidden bg-paper-deep">
                   <Image src={l.src} alt={l.alt} fill placeholder="blur" sizes="(min-width: 768px) 420px, 75vw" className="object-cover" />
                 </div>
-                <figcaption className="display name-italic mt-3 text-lg">{l.name}</figcaption>
+                <figcaption className="mt-3">
+                  <Link href={`/jackets/${l.slug}`} className="link-quiet display name-italic text-lg">
+                    {l.name}
+                  </Link>
+                </figcaption>
               </figure>
             ))}
           </div>

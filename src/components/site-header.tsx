@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { whatsappOrderUrl } from "@/data/jackets";
 import { SiteMenu } from "@/components/site-menu";
+import { HeaderAutohide } from "@/components/header-autohide";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header id="site-header" data-hidden="false" className="site-header sticky top-0 z-40 border-b border-line bg-paper">
+      <HeaderAutohide />
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <Link href="/" translate="no" className="wordmark text-[0.95rem] sm:text-base" aria-label="Core Courtier, home">
           Core Courtier

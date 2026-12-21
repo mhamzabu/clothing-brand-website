@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { ViewTransition, useCallback, useEffect, useRef, useState } from "react";
+import {
+  ViewTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { Jacket } from "@/data/jackets";
 
 /** Product gallery: tap any photo for a full-screen, swipeable view. */
@@ -66,7 +72,13 @@ export function JacketGallery({ jacket }: { jacket: Jacket }) {
                 placeholder="blur"
                 preload={i === 0}
                 fetchPriority={i === 0 ? "high" : undefined}
-                sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : rest > 2 ? "(min-width: 768px) 19vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
+                sizes={
+                  i === 0
+                    ? "(min-width: 768px) 58vw, 100vw"
+                    : rest > 2
+                      ? "(min-width: 768px) 19vw, 100vw"
+                      : "(min-width: 768px) 29vw, 100vw"
+                }
                 className="object-cover"
               />
             </button>
@@ -74,22 +86,42 @@ export function JacketGallery({ jacket }: { jacket: Jacket }) {
         };
         const rest = count - 1;
         return (
-          <div className="grid gap-4">
-            <ViewTransition name={`jacket-${jacket.slug}`} share="morph" default="none">
-              <div>{frame(0)}</div>
-            </ViewTransition>
-            {rest > 0 && (
-              <div className={`grid gap-4 ${rest === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-                {jacket.shots.slice(1).map((shot, j) => (
-                  <div key={shot.alt}>{frame(j + 1)}</div>
-                ))}
-              </div>
-            )}
-          </div>
+          <>
+            <div
+              className="gallery-strip -mx-[var(--gutter)] flex gap-3 overflow-x-auto px-[var(--gutter)] md:mx-0 md:grid md:gap-4 md:overflow-visible md:px-0"
+              aria-label={`${jacket.name} photos`}
+            >
+              <ViewTransition
+                name={`jacket-${jacket.slug}`}
+                share="morph"
+                default="none"
+              >
+                <div className="w-[84%] shrink-0 md:w-auto">{frame(0)}</div>
+              </ViewTransition>
+              {rest > 0 && (
+                <div
+                  className={`contents md:grid md:gap-4 ${rest === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+                >
+                  {jacket.shots.slice(1).map((shot, j) => (
+                    <div key={shot.alt} className="w-[84%] shrink-0 md:w-auto">
+                      {frame(j + 1)}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <p className="mt-3 text-sm text-ink-soft md:hidden">
+              {count} photos. Swipe for more, tap to enlarge.
+            </p>
+          </>
         );
       })()}
 
-      <dialog ref={dialog} className="lightbox" aria-label={`${jacket.name} photos`}>
+      <dialog
+        ref={dialog}
+        className="lightbox"
+        aria-label={`${jacket.name} photos`}
+      >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-[var(--gutter)] py-4">
             <p className="text-sm" aria-live="polite">
@@ -107,10 +139,21 @@ export function JacketGallery({ jacket }: { jacket: Jacket }) {
               Close
             </button>
           </div>
-          <div ref={track} onScroll={onScroll} className="lightbox-track flex min-h-0 flex-1 overflow-x-auto">
+          <div
+            ref={track}
+            onScroll={onScroll}
+            className="lightbox-track flex min-h-0 flex-1 overflow-x-auto"
+          >
             {jacket.shots.map((shot) => (
               <div key={shot.alt} className="relative h-full w-full shrink-0">
-                <Image src={shot.src} alt={shot.alt} fill sizes="100vw" quality={90} className="object-contain" />
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  fill
+                  sizes="100vw"
+                  quality={90}
+                  className="object-contain"
+                />
               </div>
             ))}
           </div>

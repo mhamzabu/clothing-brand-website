@@ -152,6 +152,13 @@ button {
   outline-offset: 3px;
   transition: none;
 }
+/* On dark and coloured bands the ring turns light so it stays visible */
+.bg-oxblood :focus-visible,
+.bg-tone :focus-visible,
+.bg-ink :focus-visible,
+.lightbox :focus-visible {
+  outline-color: var(--oxblood-ink);
+}
 
 .btn {
   display: inline-flex;
@@ -211,6 +218,21 @@ button {
 }
 .card:hover .card-media .main-shot {
   transform: scale(1.02);
+}
+
+.gallery-strip {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.gallery-strip > *,
+.gallery-strip > .contents > * {
+  scroll-snap-align: start;
+}
+@media (min-width: 48rem) {
+  .gallery-strip {
+    scroll-snap-type: none;
+  }
 }
 
 .strip {
@@ -421,6 +443,17 @@ button {
 .info-body p a:not(.btn):hover,
 .info-body dd a:hover {
   text-decoration-color: currentColor;
+}
+
+/* Header slides away on scroll down, returns on scroll up */
+.site-header {
+  transition: transform 350ms var(--ease);
+}
+.site-header[data-hidden="true"] {
+  transform: translateY(-100%);
+}
+.site-header:focus-within {
+  transform: none;
 }
 
 /* Full-screen site menu */
