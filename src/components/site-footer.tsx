@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { INSTAGRAM_DM_URL, INSTAGRAM_URL, jackets } from "@/data/jackets";
+import { INSTAGRAM_URL, WHATSAPP_DISPLAY, WHATSAPP_URL, jackets, whatsappOrderUrl } from "@/data/jackets";
 
 const help = [
   { href: "/contact", label: "Contact" },
@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div className="col-span-2 md:col-span-4">
           <p className="wordmark text-xl sm:text-2xl">Core Courtier</p>
           <p className="mt-4 max-w-xs text-ink-soft">Quiet luxury, uncompromising form.</p>
-          <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
+          <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
             Message us to order
           </a>
         </div>
@@ -49,6 +49,11 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <p className="text-sm text-ink-soft">Find us</p>
           <ul className="mt-3 space-y-2">
+            <li>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">
+                WhatsApp <span className="whitespace-nowrap">{WHATSAPP_DISPLAY}</span>
+              </a>
+            </li>
             <li>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">
                 Instagram

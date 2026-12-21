@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s · Core Courtier",
   },
   description:
-    "Outerwear by Core Courtier, designed and constructed in Pakistan. Order by Instagram message.",
+    "Outerwear by Core Courtier, designed and constructed in Pakistan. Order on WhatsApp or Instagram.",
   openGraph: {
     siteName: "Core Courtier",
     type: "website",

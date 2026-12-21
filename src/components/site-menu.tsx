@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { INSTAGRAM_DM_URL, INSTAGRAM_URL, jackets } from "@/data/jackets";
+import { INSTAGRAM_DM_URL, INSTAGRAM_URL, WHATSAPP_DISPLAY, jackets, whatsappOrderUrl } from "@/data/jackets";
 
 const sections = [
   { href: "/#collection", label: "Collection" },
@@ -99,11 +99,16 @@ export function SiteMenu() {
                   </ul>
                 </div>
                 <div>
-                  <p className="text-sm text-ink-soft">Instagram</p>
+                  <p className="text-sm text-ink-soft">Order and follow</p>
                   <ul className="mt-3 space-y-1 text-lg">
                     <li>
+                      <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="link-quiet inline-block py-1">
+                        WhatsApp {WHATSAPP_DISPLAY}
+                      </a>
+                    </li>
+                    <li>
                       <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet inline-block py-1">
-                        Message us to order
+                        Message us on Instagram
                       </a>
                     </li>
                     <li>

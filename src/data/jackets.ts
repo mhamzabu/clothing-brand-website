@@ -34,6 +34,17 @@ export type Jacket = {
 export const INSTAGRAM_URL = "https://www.instagram.com/corecourtier/";
 export const INSTAGRAM_DM_URL = "https://ig.me/m/corecourtier";
 
+/** WhatsApp for orders. The link can carry a message already written. */
+export const WHATSAPP_NUMBER = "923454187487";
+export const WHATSAPP_DISPLAY = "+92 345 418 7487";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+export function whatsappOrderUrl(jacket?: { name: string; type: string }) {
+  const text = jacket
+    ? `Hi Core Courtier, I'd like to order ${jacket.name} (${jacket.type}). My size is `
+    : "Hi Core Courtier, I'd like to order a jacket. ";
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+}
+
 export const jackets: Jacket[] = [
   {
     slug: "the-regent",

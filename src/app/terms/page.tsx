@@ -17,7 +17,7 @@ export default function TermsPage() {
       <h2>Orders</h2>
       <p>
         Nothing on this site is a sale by itself. An order is made when we confirm the jacket, size, price and delivery
-        with you in an Instagram message.
+        with you in a WhatsApp or Instagram message.
       </p>
       <h2>Products</h2>
       <p>

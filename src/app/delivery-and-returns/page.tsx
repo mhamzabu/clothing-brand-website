@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InfoPage } from "@/components/info-page";
-import { INSTAGRAM_DM_URL } from "@/data/jackets";
+import { INSTAGRAM_DM_URL, whatsappOrderUrl } from "@/data/jackets";
 
 export const metadata: Metadata = {
   title: "Delivery and returns",
@@ -21,14 +21,19 @@ export default function DeliveryPage() {
       </p>
       <h2>Exchanges and returns</h2>
       <p>
-        If a jacket does not fit or arrives damaged, message us on Instagram as soon as you receive it, with your order
+        If a jacket does not fit or arrives damaged, message us on WhatsApp or Instagram as soon as you receive it, with your order
         details and a photo. We will tell you the options for your order.
       </p>
       <p>Ask us about exchanges before you order if you are between sizes.</p>
       <h2>Questions</h2>
       <p>
+        Message us on{" "}
+        <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>{" "}
+        or{" "}
         <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer">
-          Message @corecourtier
+          Instagram
         </a>{" "}
         and we will answer before you commit to anything.
       </p>

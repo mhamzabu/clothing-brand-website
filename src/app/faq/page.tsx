@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
-import { INSTAGRAM_DM_URL } from "@/data/jackets";
+import { INSTAGRAM_DM_URL, whatsappOrderUrl } from "@/data/jackets";
 
 export const metadata: Metadata = {
   title: "Questions",
@@ -13,11 +13,15 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     q: "How do I order?",
     a: (
       <>
-        Send us a{" "}
-        <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer">
-          message on Instagram
+        Message us on{" "}
+        <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer">
+          WhatsApp
         </a>{" "}
-        with the jacket name and your size. We reply with the price, the sizes we have and delivery.
+        or{" "}
+        <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>{" "}
+        with the jacket name and your size. On a jacket’s page, the WhatsApp button writes the message for you. We reply with the price, the sizes we have and delivery.
       </>
     ),
   },

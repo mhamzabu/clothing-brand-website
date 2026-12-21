@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { INSTAGRAM_DM_URL, getJacket, jackets } from "@/data/jackets";
+import { INSTAGRAM_DM_URL, getJacket, jackets, whatsappOrderUrl } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 import { JacketGallery } from "@/components/jacket-gallery";
 import { SITE_URL } from "@/data/site";
@@ -70,15 +70,19 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
               ))}
             </ul>
             <a
-              href={INSTAGRAM_DM_URL}
+              href={whatsappOrderUrl(jacket)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-tone mt-8 w-full"
             >
-              Order on Instagram
+              Order on WhatsApp
             </a>
             <p className="mt-4 text-sm text-ink-soft">
-              Opens a message to @corecourtier. Tell us “{jacket.name}” and your size.
+              Opens WhatsApp with “{jacket.name}” already written. Add your size and send. Prefer Instagram?{" "}
+              <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet text-ink">
+                Message @corecourtier
+              </a>
+              .
             </p>
           </div>
         </aside>
@@ -91,8 +95,8 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
             {jacket.name}, in {jacket.colour.toLowerCase()}.
           </h2>
           <div className="md:col-span-4 md:text-right">
-            <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-on-tone">
-              Order on Instagram
+            <a href={whatsappOrderUrl(jacket)} target="_blank" rel="noopener noreferrer" className="btn btn-on-tone">
+              Order on WhatsApp
             </a>
           </div>
         </div>
@@ -110,7 +114,7 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
       </section>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-[var(--gutter)] py-3 md:hidden">
-        <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-tone w-full">
+        <a href={whatsappOrderUrl(jacket)} target="_blank" rel="noopener noreferrer" className="btn btn-tone w-full">
           Order <span className="display name-italic text-lg">{jacket.name}</span>
         </a>
       </div>

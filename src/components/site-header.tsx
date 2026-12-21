@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { INSTAGRAM_DM_URL } from "@/data/jackets";
+import { whatsappOrderUrl } from "@/data/jackets";
 import { SiteMenu } from "@/components/site-menu";
 
 export function SiteHeader() {
@@ -19,7 +19,7 @@ export function SiteHeader() {
           <Link href="/#craft" className="hidden md:inline link-quiet">
             Craft
           </Link>
-          <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">
+          <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="link-quiet">
             Order
           </a>
           <SiteMenu />

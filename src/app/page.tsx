@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { INSTAGRAM_DM_URL, jackets } from "@/data/jackets";
+import { INSTAGRAM_DM_URL, jackets, whatsappOrderUrl } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 import { LoopVideo } from "@/components/loop-video";
 import { SITE_URL } from "@/data/site";
@@ -30,6 +30,7 @@ const brandData = {
   url: SITE_URL,
   logo: `${SITE_URL}/icon.png`,
   sameAs: ["https://www.instagram.com/corecourtier/"],
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: "+92-345-4187487" },
 };
 
 export default function Home() {
@@ -90,8 +91,11 @@ export default function Home() {
               </ul>
             </nav>
             <div className="hero-line mt-8 flex flex-wrap gap-3" style={{ "--i": 5 } as React.CSSProperties}>
-              <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-                Message us on Instagram
+              <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+                Order on WhatsApp
+              </a>
+              <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn link-quiet px-0 sm:px-2">
+                or on Instagram
               </a>
             </div>
           </div>
@@ -230,11 +234,14 @@ export default function Home() {
           </h2>
           <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
             <p className="max-w-md text-lg text-oxblood-ink/80 md:col-span-7">
-              Send us the jacket name and your size on Instagram. We reply with price, sizes and delivery.
+              Send us the jacket name and your size on WhatsApp or Instagram. We reply with price, sizes and delivery.
             </p>
-            <div className="md:col-span-5 md:text-right">
-              <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-on-oxblood">
-                Message @corecourtier
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
+              <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-on-oxblood">
+                Message on WhatsApp
+              </a>
+              <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">
+                or @corecourtier on Instagram
               </a>
             </div>
           </div>

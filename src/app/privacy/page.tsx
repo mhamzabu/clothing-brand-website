@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       </p>
       <h2>Messaging us</h2>
       <p>
-        Orders happen in Instagram messages, which are handled by Meta under its own privacy policy. When you order, you
+        Orders happen in WhatsApp and Instagram messages, which are handled by Meta under its own privacy policies. When you order, you
         may send us your name, phone number and delivery address. We use them only to complete and deliver your order and
         to reply to you.
       </p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
       <p>
         To ask what we hold about you, or to have it deleted,{" "}
         <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer">
-          message us on Instagram
+          message us
         </a>
         .
       </p>
