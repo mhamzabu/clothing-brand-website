@@ -12,7 +12,7 @@ Fill in what you can; leave the rest blank. Short answers are fine.
 
 ## Basics
 - **Brand name:** Core Courtier (Instagram: @corecourtier, wordmark written "C O R E COURTIER" / "CORE COURTIER" in spaced capitals)
-- **What you sell** (e.g. streetwear, modest wear, tailoring, basics, accessories): premium men's leather outerwear (jackets). Custom pieces too (per a 2023 caption). _Confirm full range._
+- **What you sell** (e.g. streetwear, modest wear, tailoring, basics, accessories): premium outerwear (jackets). At least two styles are Korean faux leather (Cadbury Brown reel overlay, Western jacket reel title), so the site does not call anything "leather". Campaign also shows women wearing the jackets. Custom pieces too (per a 2023 caption). _Confirm full range._
 - **Price range** (cheapest and most expensive item):
 - **Who it's for** (age, style, city/country): men in Pakistan, Lahore-based; "men who carry themselves with quiet confidence". _Confirm age range._
 - **Where you ship:**

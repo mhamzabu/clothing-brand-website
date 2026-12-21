@@ -1,26 +1,170 @@
+/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head on columns 1 to 5, portrait on 6 to 12 · nav: wordmark left, three links · footer: wordmark over jacket links · posture: restrained, one oxblood band · signature: the oxblood collar portrait, full height in the hero */
+/* Hallmark · pre-emit critique · weakest: every source photo is portrait 3:4, so wide screens use split layouts instead of full-bleed; fixed by pairing the image with the headline rather than stretching it */
+/* Hallmark · waive 9 · .wordmark class only, on the header and footer logo · the spaced capitals are the brand's own wordmark, not a label */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #ebe8e3;
+  --paper-deep: #e0dcd5;
+  --ink: #1c1a18;
+  --ink-soft: #5e5a55;
+  --line: #cdc7bf;
+  --oxblood: #5a2027;
+  --oxblood-ink: #f3ece6;
+  --oxblood-ink-hover: #faf6f2;
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-body: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --container: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-oxblood: var(--oxblood);
+  --color-oxblood-ink: var(--oxblood-ink);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--oxblood);
+  color: var(--oxblood-ink);
+}
+
+.container-page {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    opacity 200ms var(--ease);
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-solid:hover {
+  background: var(--oxblood);
+}
+.btn-solid:active {
+  opacity: 0.85;
+}
+.btn-on-oxblood {
+  background: var(--oxblood-ink);
+  color: var(--oxblood);
+}
+.btn-on-oxblood:hover {
+  background: var(--oxblood-ink-hover);
+}
+.btn-on-oxblood:active {
+  opacity: 0.85;
+}
+
+.link-quiet {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 200ms var(--ease);
+}
+.link-quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+.card-media img {
+  transition: opacity 500ms var(--ease), transform 900ms var(--ease);
+}
+.card-media .alt-shot {
+  opacity: 0;
+}
+.card:hover .card-media .alt-shot,
+.card:focus-visible .card-media .alt-shot {
+  opacity: 1;
+}
+.card:hover .card-media .main-shot {
+  transform: scale(1.02);
+}
+
+.strip {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.strip > * {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover .card-media .main-shot {
+    transform: none;
+  }
 }

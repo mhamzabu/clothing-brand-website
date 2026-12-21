@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { INSTAGRAM_DM_URL, getJacket, jackets } from "@/data/jackets";
+import { JacketCard } from "@/components/jacket-card";
+
+export function generateStaticParams() {
+  return jackets.map((j) => ({ slug: j.slug }));
+}
+
+export async function generateMetadata(props: PageProps<"/jackets/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params;
+  const jacket = getJacket(slug);
+  if (!jacket) return {};
+  return {
+    title: jacket.name,
+    description: `${jacket.name} by Core Courtier. ${jacket.details.join(". ")}.`,
+    openGraph: { images: [{ url: jacket.shots[0].src.src }] },
+  };
+}
+
+export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
+  const { slug } = await props.params;
+  const jacket = getJacket(slug);
+  if (!jacket) notFound();
+  const others = jackets.filter((j) => j.slug !== jacket.slug).slice(0, 4);
+
+  return (
+    <>
+      <div className="container-page grid gap-10 pt-6 pb-16 md:grid-cols-12 md:pt-8 md:pb-24">
+        <div className="grid gap-4 md:col-span-7 md:grid-cols-2">
+          {jacket.shots.map((shot, i) => (
+            <div
+              key={shot.alt}
+              className={`relative aspect-[3/4] overflow-hidden bg-paper-deep ${i === 0 ? "md:col-span-2" : ""}`}
+            >
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                placeholder="blur"
+                priority={i === 0}
+                sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+
+        <aside className="md:col-span-5">
+          <div className="md:sticky md:top-24">
+            <Link href="/#collection" className="link-quiet text-sm text-ink-soft">
+              All jackets
+            </Link>
+            <h1 className="display mt-6 text-[clamp(2.5rem,4.5vw,4rem)]">{jacket.name}</h1>
+            <p className="mt-4 text-lg">Price and sizes on request</p>
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {jacket.details.map((d) => (
+                <li key={d} className="py-3">
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={INSTAGRAM_DM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-solid mt-8 w-full"
+            >
+              Order on Instagram
+            </a>
+            <p className="mt-4 text-sm text-ink-soft">
+              Opens a message to @corecourtier. Tell us “{jacket.name}” and your size.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <section className="border-t border-line">
+        <div className="container-page py-16 md:py-24">
+          <h2 className="display text-[clamp(2rem,3.5vw,3rem)]">More jackets</h2>
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-4">
+            {others.map((j) => (
+              <JacketCard key={j.slug} jacket={j} sizes="(min-width: 768px) 25vw, 50vw" />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

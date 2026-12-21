@@ -18,6 +18,15 @@ try {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
     for (const p of paths) {
       await page.goto(base + p, { waitUntil: "networkidle" });
+      // Scroll through so lazy-loaded images are in before the full-page shot.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
       );
