@@ -201,7 +201,7 @@ export default function Home() {
       </section>
 
       {/* Craft */}
-      <section id="craft" className="scroll-mt-20 border-t border-line">
+      <section id="craft" className="scroll-mt-20 bg-stone">
         <div className="container-page grid items-center gap-10 py-16 md:grid-cols-12 md:py-28">
           <div className="md:col-span-5 md:col-start-2">
             <LoopVideo
