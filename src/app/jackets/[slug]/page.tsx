@@ -14,8 +14,8 @@ export async function generateMetadata(props: PageProps<"/jackets/[slug]">): Pro
   const jacket = getJacket(slug);
   if (!jacket) return {};
   return {
-    title: jacket.name,
-    description: `${jacket.name} by Core Courtier. ${jacket.details.join(". ")}.`,
+    title: `${jacket.name}, ${jacket.type}`,
+    description: `${jacket.name}, ${jacket.type.toLowerCase()} by Core Courtier. ${jacket.details.join(". ")}.`,
     openGraph: { images: [{ url: jacket.shots[0].src.src }] },
   };
 }
@@ -54,7 +54,8 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
               All jackets
             </Link>
             <h1 className="display mt-6 text-[clamp(2.5rem,4.5vw,4rem)]">{jacket.name}</h1>
-            <p className="mt-4 text-lg">Price and sizes on request</p>
+            <p className="mt-3 text-lg">{jacket.type}</p>
+            <p className="mt-1 text-ink-soft">Price and sizes on request</p>
             <ul className="mt-8 divide-y divide-line border-y border-line">
               {jacket.details.map((d) => (
                 <li key={d} className="py-3">

@@ -1,6 +1,6 @@
 # Photo and video catalogue
 
-Sorted by jacket. Names are working names until the brand confirms them (edit `src/data/jackets.ts`).
+Sorted by jacket. Folder → product: oxblood-raglan = The Regent, grey-cafe-racer = The Envoy, black-western = The Marshal, black-raglan-bomber = The Baron, navy-wool-bomber = The Admiral (names live in `src/data/jackets.ts`).
 
 ## On the site
 | Folder | Used for |

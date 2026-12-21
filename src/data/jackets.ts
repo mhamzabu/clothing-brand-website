@@ -29,8 +29,10 @@ export type Shot = { src: StaticImageData; alt: string };
 
 export type Jacket = {
   slug: string;
-  /** Working name. Replace with the brand's own product name. */
+  /** Product name. */
   name: string;
+  /** Plain description shown under the name. */
+  type: string;
   /** Only details that can be seen in the photos or were stated by the brand. */
   details: string[];
   note?: string;
@@ -42,8 +44,9 @@ export const INSTAGRAM_DM_URL = "https://ig.me/m/corecourtier";
 
 export const jackets: Jacket[] = [
   {
-    slug: "oxblood-raglan-jacket",
-    name: "Oxblood Raglan Jacket",
+    slug: "the-regent",
+    name: "The Regent",
+    type: "Oxblood raglan jacket",
     details: [
       "Deep oxblood finish",
       "Raglan sleeves",
@@ -58,8 +61,9 @@ export const jackets: Jacket[] = [
     ],
   },
   {
-    slug: "slate-cafe-racer",
-    name: "Slate Café Racer",
+    slug: "the-envoy",
+    name: "The Envoy",
+    type: "Slate café racer",
     details: [
       "Washed slate grey finish",
       "Band collar with two-snap tab",
@@ -77,8 +81,9 @@ export const jackets: Jacket[] = [
     ],
   },
   {
-    slug: "black-western-jacket",
-    name: "Black Western Jacket",
+    slug: "the-marshal",
+    name: "The Marshal",
+    type: "Black western jacket",
     details: [
       "Korean faux leather",
       "Point collar, full zip front",
@@ -91,8 +96,9 @@ export const jackets: Jacket[] = [
     ],
   },
   {
-    slug: "black-raglan-bomber",
-    name: "Black Raglan Bomber",
+    slug: "the-baron",
+    name: "The Baron",
+    type: "Black raglan bomber",
     details: [
       "Black, high-shine finish",
       "Raglan sleeves, relaxed fit",
@@ -107,8 +113,9 @@ export const jackets: Jacket[] = [
     ],
   },
   {
-    slug: "navy-button-bomber",
-    name: "Navy Button Bomber",
+    slug: "the-admiral",
+    name: "The Admiral",
+    type: "Navy button bomber",
     details: [
       "Deep navy",
       "Stand collar with button fastening",

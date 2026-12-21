@@ -21,6 +21,7 @@ export function JacketCard({ jacket, sizes, priority = false }: { jacket: Jacket
         )}
       </div>
       <h3 className="display mt-4 text-2xl">{jacket.name}</h3>
+      <p className="mt-1 text-ink-soft">{jacket.type}</p>
       <p className="mt-1 text-sm text-ink-soft">Price on request</p>
     </Link>
   );
