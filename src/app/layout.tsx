@@ -16,12 +16,18 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://clothing-brand-website-alpha.vercel.app"),
   title: {
     default: "Core Courtier — Quiet luxury, uncompromising form",
     template: "%s · Core Courtier",
   },
   description:
     "Outerwear by Core Courtier, designed and constructed in Pakistan. Order by Instagram message.",
+  openGraph: {
+    siteName: "Core Courtier",
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Core Courtier: The Regent in oxblood" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
