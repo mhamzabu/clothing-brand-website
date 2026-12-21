@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Core Courtier",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Core Courtier: The Regent in oxblood" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Core Courtier campaign portrait in an oxblood jacket" }],
   },
 };
 

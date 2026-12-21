@@ -81,9 +81,9 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
       <section className="border-t border-line">
         <div className="container-page py-16 md:py-24">
           <h2 className="display text-[clamp(2rem,3.5vw,3rem)]">More jackets</h2>
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-4">
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
             {others.map((j) => (
-              <JacketCard key={j.slug} jacket={j} sizes="(min-width: 768px) 25vw, 50vw" />
+              <JacketCard key={j.slug} jacket={j} sizes="(min-width: 640px) 50vw, 100vw" />
             ))}
           </div>
         </div>

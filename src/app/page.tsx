@@ -3,46 +3,45 @@ import Link from "next/link";
 import { INSTAGRAM_DM_URL, jackets } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 
-import heroPortrait from "@/assets/oxblood-raglan/portrait-collar.jpg";
-import detailPocket from "@/assets/grey-cafe-racer/detail-pocket-zip.jpg";
+import heroImage from "@/assets/campaign/hero-oxblood-woman.jpg";
 import detailCollar from "@/assets/oxblood-raglan/detail-collar-cuff.jpg";
 import detailHands from "@/assets/black-raglan-bomber/detail-hands-zip.jpg";
-import lookWalking from "@/assets/black-western/walking-street.jpg";
-import lookStreet from "@/assets/grey-cafe-racer/street-zipping.jpg";
+import detailNavy from "@/assets/navy-wool-bomber/collar-close-up.jpg";
+import lookPortrait from "@/assets/oxblood-raglan/portrait-collar.jpg";
 import lookFull from "@/assets/black-raglan-bomber/full-length-with-bag.jpg";
 import lookSunglasses from "@/assets/navy-wool-bomber/sunglasses-portrait.jpg";
-import lookLifestyle from "@/assets/oxblood-raglan/lifestyle-painting.jpg";
+import lookBag from "@/assets/black-raglan-bomber/front-with-bag.jpg";
 
 const details = [
-  { src: detailPocket, alt: "Slanted metal zip pocket on the slate café racer", caption: "Metal zips, set into a washed slate finish." },
-  { src: detailCollar, alt: "Raised oxblood collar and gathered cuff", caption: "A collar cut to stand up on its own." },
-  { src: detailHands, alt: "Hands holding a black bomber open at the zip", caption: "Raglan shoulders that fall easy." },
+  { src: detailCollar, alt: "Raised oxblood collar and gathered cuff on The Regent", caption: "A collar cut to stand up on its own." },
+  { src: detailHands, alt: "Hands holding The Baron open at the zip", caption: "Raglan shoulders that fall easy." },
+  { src: detailNavy, alt: "The Admiral's navy collar raised against the face", caption: "Buttoned high, worn close." },
 ];
 
 const looks = [
-  { src: lookWalking, alt: "Black western jacket worn crossing a tree-lined street" },
-  { src: lookFull, alt: "Full-length look with the black raglan bomber and wide jeans" },
-  { src: lookStreet, alt: "Slate café racer zipped up on a city street" },
-  { src: lookSunglasses, alt: "Portrait in sunglasses wearing the navy bomber" },
-  { src: lookLifestyle, alt: "Oxblood jacket worn seated beneath a painting" },
+  { src: lookPortrait, alt: "Model looking back over the raised collar of The Regent" },
+  { src: lookFull, alt: "Full-length look with The Baron and wide light-wash jeans" },
+  { src: lookSunglasses, alt: "Portrait in sunglasses wearing The Admiral" },
+  { src: lookBag, alt: "The Baron worn with a holdall" },
 ];
 
 export default function Home() {
-  const [first, ...rest] = jackets;
   return (
     <>
       {/* Hero */}
       <section className="container-page grid items-stretch gap-8 pt-6 pb-16 md:grid-cols-12 md:gap-10 md:pt-8 md:pb-24">
-        <div className="relative order-1 aspect-[4/5] overflow-hidden bg-paper-deep md:order-2 md:col-span-7 md:aspect-auto md:h-[calc(100svh-8rem)] md:max-h-[820px] md:min-h-[560px]">
-          <Image
-            src={heroPortrait}
-            alt="Model in the oxblood raglan jacket, looking back over the raised collar"
-            fill
-            priority
-            placeholder="blur"
-            sizes="(min-width: 768px) 58vw, 100vw"
-            className="object-cover object-[50%_25%]"
-          />
+        <div className="order-1 md:order-2 md:col-span-7 md:flex md:justify-end">
+          <div className="relative aspect-[1072/1424] w-full overflow-hidden bg-paper-deep md:h-[calc(100svh-8rem)] md:max-h-[820px] md:min-h-[560px] md:w-auto">
+            <Image
+              src={heroImage}
+              alt="Core Courtier campaign: model holding the collar of an oxblood jacket"
+              fill
+              priority
+              placeholder="blur"
+              sizes="(min-width: 768px) 46vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
         <div className="order-2 flex flex-col justify-end md:order-1 md:col-span-5 md:pb-4">
           <p className="text-ink-soft">Volume 1, FW26</p>
@@ -68,16 +67,11 @@ export default function Home() {
         <div className="container-page py-16 md:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)]">The jackets</h2>
-            <p className="max-w-sm text-ink-soft">Five pieces in this volume. Tap one for every angle.</p>
+            <p className="max-w-sm text-ink-soft">Tap a jacket for every angle.</p>
           </div>
-          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-12">
-            <div className="md:col-span-6 md:row-span-2">
-              <JacketCard jacket={first} sizes="(min-width: 768px) 50vw, 100vw" priority />
-            </div>
-            {rest.map((j) => (
-              <div key={j.slug} className="md:col-span-3">
-                <JacketCard jacket={j} sizes="(min-width: 768px) 25vw, 100vw" />
-              </div>
+          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
+            {jackets.map((j) => (
+              <JacketCard key={j.slug} jacket={j} sizes="(min-width: 768px) 33vw, 100vw" />
             ))}
           </div>
         </div>
@@ -104,7 +98,7 @@ export default function Home() {
       <section className="py-16 md:py-24">
         <div className="container-page flex flex-wrap items-end justify-between gap-4">
           <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)]">Worn, not displayed.</h2>
-          <p className="max-w-sm text-ink-soft">From the FW26 shoots, in the studio and on the street.</p>
+          <p className="max-w-sm text-ink-soft">From the FW26 studio shoot.</p>
         </div>
         <div className="strip mt-12 flex gap-4 overflow-x-auto px-[var(--gutter)] pb-4 md:gap-6">
           <video

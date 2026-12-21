@@ -3,18 +3,6 @@ import type { StaticImageData } from "next/image";
 import oxPortrait from "@/assets/oxblood-raglan/portrait-collar.jpg";
 import oxFront from "@/assets/oxblood-raglan/front.jpg";
 import oxDetail from "@/assets/oxblood-raglan/detail-collar-cuff.jpg";
-import oxLifestyle from "@/assets/oxblood-raglan/lifestyle-painting.jpg";
-
-import greyWalking from "@/assets/grey-cafe-racer/walking.jpg";
-import greyDoorway from "@/assets/grey-cafe-racer/doorway-zipping.jpg";
-import greyStreet from "@/assets/grey-cafe-racer/street-zipping.jpg";
-import greyStanding from "@/assets/grey-cafe-racer/street-standing.jpg";
-import greyChest from "@/assets/grey-cafe-racer/detail-chest-pocket.jpg";
-import greyCollar from "@/assets/grey-cafe-racer/detail-collar-zip.jpg";
-import greyPocket from "@/assets/grey-cafe-racer/detail-pocket-zip.jpg";
-
-import westernDoor from "@/assets/black-western/wooden-door.jpg";
-import westernWalking from "@/assets/black-western/walking-street.jpg";
 
 import bomberFront from "@/assets/black-raglan-bomber/front-hands-in-pockets.jpg";
 import bomberBag from "@/assets/black-raglan-bomber/front-with-bag.jpg";
@@ -57,42 +45,6 @@ export const jackets: Jacket[] = [
       { src: oxFront, alt: "Oxblood raglan jacket worn half zipped, front view" },
       { src: oxPortrait, alt: "Model looking back over the raised oxblood collar" },
       { src: oxDetail, alt: "Close-up of the oxblood collar, shoulder seam and gathered cuff" },
-      { src: oxLifestyle, alt: "Oxblood jacket worn over a striped shirt, seated under a painting" },
-    ],
-  },
-  {
-    slug: "the-envoy",
-    name: "The Envoy",
-    type: "Slate café racer",
-    details: [
-      "Washed slate grey finish",
-      "Band collar with two-snap tab",
-      "Metal zips: front, chest and hand pockets",
-      "Quilted lining",
-    ],
-    shots: [
-      { src: greyWalking, alt: "Slate café racer jacket worn open over a white tee, walking past stone" },
-      { src: greyDoorway, alt: "Zipping up the slate café racer in a doorway, quilted lining showing" },
-      { src: greyChest, alt: "Close-up of the chest zip pocket and collar snaps" },
-      { src: greyStreet, alt: "Slate café racer worn on a city street, looking down at the zip" },
-      { src: greyPocket, alt: "Close-up of the slanted zip hand pocket" },
-      { src: greyCollar, alt: "Close-up of a hand pulling the metal zip" },
-      { src: greyStanding, alt: "Slate café racer worn with pale trousers on a pedestrian street" },
-    ],
-  },
-  {
-    slug: "the-marshal",
-    name: "The Marshal",
-    type: "Black western jacket",
-    details: [
-      "Korean faux leather",
-      "Point collar, full zip front",
-      "Twin flap chest pockets with snaps",
-      "Snap cuffs",
-    ],
-    shots: [
-      { src: westernDoor, alt: "Black western jacket with flap chest pockets, worn against an old wooden door" },
-      { src: westernWalking, alt: "Black western jacket worn crossing a tree-lined street" },
     ],
   },
   {
