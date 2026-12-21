@@ -25,7 +25,7 @@ export function JacketCard({
             fill
             sizes={sizes}
             placeholder="blur"
-            priority={priority}
+            loading={priority ? "eager" : undefined}
             className="main-shot object-cover"
           />
           {alt && <Image src={alt.src} alt="" aria-hidden fill sizes={sizes} className="alt-shot object-cover" />}

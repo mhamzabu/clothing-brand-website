@@ -46,7 +46,8 @@ export default function Home() {
               src={heroImage}
               alt="Core Courtier campaign: model holding the collar of an oxblood jacket"
               fill
-              priority
+              preload
+              fetchPriority="high"
               placeholder="blur"
               sizes="(min-width: 768px) 46vw, 100vw"
               className="object-cover"

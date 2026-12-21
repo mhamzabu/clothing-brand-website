@@ -64,7 +64,8 @@ export function JacketGallery({ jacket }: { jacket: Jacket }) {
                 alt={shot.alt}
                 fill
                 placeholder="blur"
-                priority={i === 0}
+                preload={i === 0}
+                fetchPriority={i === 0 ? "high" : undefined}
                 sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : rest > 2 ? "(min-width: 768px) 19vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
                 className="object-cover"
               />
