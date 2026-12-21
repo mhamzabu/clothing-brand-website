@@ -49,14 +49,15 @@ export function JacketGallery({ jacket }: { jacket: Jacket }) {
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2">
-        {jacket.shots.map((shot, i) => {
-          const frame = (
+      {(() => {
+        const frame = (i: number) => {
+          const shot = jacket.shots[i];
+          return (
             <button
               type="button"
               onClick={() => open(i)}
               aria-label={`View larger: ${shot.alt}`}
-              className={`zoomable relative block aspect-[3/4] w-full overflow-hidden bg-paper ${i === 0 ? "md:col-span-2" : ""}`}
+              className="zoomable relative block aspect-[3/4] w-full overflow-hidden bg-paper"
             >
               <Image
                 src={shot.src}
@@ -64,20 +65,28 @@ export function JacketGallery({ jacket }: { jacket: Jacket }) {
                 fill
                 placeholder="blur"
                 priority={i === 0}
-                sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
+                sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : rest > 2 ? "(min-width: 768px) 19vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
                 className="object-cover"
               />
             </button>
           );
-          return i === 0 ? (
-            <ViewTransition key={shot.alt} name={`jacket-${jacket.slug}`} share="morph" default="none">
-              <div className="md:col-span-2">{frame}</div>
+        };
+        const rest = count - 1;
+        return (
+          <div className="grid gap-4">
+            <ViewTransition name={`jacket-${jacket.slug}`} share="morph" default="none">
+              <div>{frame(0)}</div>
             </ViewTransition>
-          ) : (
-            <div key={shot.alt}>{frame}</div>
-          );
-        })}
-      </div>
+            {rest > 0 && (
+              <div className={`grid gap-4 ${rest === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+                {jacket.shots.slice(1).map((shot, j) => (
+                  <div key={shot.alt}>{frame(j + 1)}</div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       <dialog ref={dialog} className="lightbox" aria-label={`${jacket.name} photos`}>
         <div className="flex h-full flex-col">

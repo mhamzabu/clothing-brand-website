@@ -16,8 +16,7 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-paper-deep">
       <div className="container-page grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-12 md:py-20">
         <div className="col-span-2 md:col-span-4">
-          <p className="wordmark text-xl sm:text-2xl">Core Courtier</p>
-          <p className="mt-4 max-w-xs text-ink-soft">Quiet luxury, uncompromising form.</p>
+          <p className="display max-w-xs text-3xl">Quiet luxury, uncompromising form.</p>
           <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
             Message us to order
           </a>
@@ -62,6 +61,9 @@ export function SiteFooter() {
             <li>Lahore, Pakistan</li>
           </ul>
         </div>
+      </div>
+      <div className="container-page overflow-hidden" aria-hidden>
+        <p translate="no" className="footer-mark display">Core Courtier</p>
       </div>
       <div className="container-page flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-ink-soft">
         <p>© 2026 Core Courtier</p>

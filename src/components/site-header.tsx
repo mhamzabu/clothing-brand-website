@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="container-page flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="wordmark text-[0.95rem] sm:text-base" aria-label="Core Courtier, home">
+        <Link href="/" translate="no" className="wordmark text-[0.95rem] sm:text-base" aria-label="Core Courtier, home">
           Core Courtier
         </Link>
         <nav aria-label="Main" className="flex items-center gap-5 text-[0.95rem] sm:gap-8">

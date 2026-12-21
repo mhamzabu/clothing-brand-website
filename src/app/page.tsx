@@ -3,6 +3,7 @@ import Link from "next/link";
 import { INSTAGRAM_DM_URL, jackets, whatsappOrderUrl } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 import { LoopVideo } from "@/components/loop-video";
+import { OrderSteps } from "@/components/order-steps";
 import { SITE_URL } from "@/data/site";
 
 import heroImage from "@/assets/campaign/hero-oxblood-woman.jpg";
@@ -232,18 +233,14 @@ export default function Home() {
           <h2 data-reveal className="display text-[clamp(3rem,10vw,9.5rem)] leading-[0.95]">
             Order by message.
           </h2>
-          <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
-            <p className="max-w-md text-lg text-oxblood-ink/80 md:col-span-7">
-              Send us the jacket name and your size on WhatsApp or Instagram. We reply with price, sizes and delivery.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
+          <OrderSteps className="mt-12 md:mt-16" />
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-on-oxblood">
                 Message on WhatsApp
               </a>
               <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">
                 or @corecourtier on Instagram
               </a>
-            </div>
           </div>
         </div>
       </section>

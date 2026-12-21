@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head and jacket index on columns 1 to 6, portrait on 7 to 12, unveiled once on load · motion: hero unveil, reveal-once on section heads, one scroll pattern (pinned lookbook, desktop), shared-element morph card to product · nav: wordmark left, three links · footer: four-column shop footer by choice (wordmark with order button, jackets, help, find us) over a legal row, the conventional layout people look for to find contact and policies · posture: restrained, one oxblood band · signature: the campaign portrait with the printed wordmark, uncropped in the hero · type: Instrument Serif display (owner rejected Bodoni as too thin on paper; chosen from four rendered options for solid strokes and a modern fashion register), its italic for jacket names, Hanken Grotesk body · colour: paper, ink, oxblood, warm stone (craft), one tint per jacket · photos: studio only (owner request) */
+/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head and jacket index on columns 1 to 6, portrait on 7 to 12, unveiled once on load · motion: hero unveil, reveal-once on section heads, one scroll pattern (pinned lookbook, desktop), shared-element morph card to product · nav: wordmark left, three links · footer: four-column shop footer by choice (tagline with order button, jackets, help, find us), the name set at full width as a signature, then a legal row, the conventional layout people look for to find contact and policies · posture: restrained, one oxblood band · signature: the campaign portrait with the printed wordmark, uncropped in the hero · type: Instrument Serif display (owner rejected Bodoni as too thin on paper; chosen from four rendered options for solid strokes and a modern fashion register), its italic for jacket names, Hanken Grotesk body · colour: paper, ink, oxblood, warm stone (craft), one tint per jacket · photos: studio only (owner request) */
 /* Hallmark · pre-emit critique · weakest: every source photo is portrait 3:4, so wide screens use split layouts instead of full-bleed; fixed by pairing the image with the headline rather than stretching it */
 /* Hallmark · waive 9 · .wordmark class only, on the header and footer logo · the spaced capitals are the brand's own wordmark, not a label */
 @import "tailwindcss";
@@ -48,6 +48,9 @@
 html,
 body {
   overflow-x: clip;
+}
+html {
+  touch-action: manipulation;
 }
 
 /* A jacket's colour: set one class on a wrapper, use bg-tone, bg-tone-tint, text-tone-ink */
@@ -270,13 +273,16 @@ button {
     transform: none;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+/* The unveil runs on wide screens only: on phones the portrait paints at once, so it loads fast */
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
   .hero-unveil {
     animation: unveil 1400ms var(--ease) both;
   }
   .hero-unveil img {
     animation: settle 2200ms var(--ease) both;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
   .hero-line {
     display: block;
     animation: rise 900ms var(--ease) both;
@@ -348,6 +354,7 @@ button {
 
 /* Gallery lightbox */
 .lightbox {
+  overscroll-behavior: contain;
   width: 100%;
   height: 100dvh;
   max-width: none;
@@ -418,6 +425,7 @@ button {
 
 /* Full-screen site menu */
 .site-menu {
+  overscroll-behavior: contain;
   width: 100%;
   height: 100dvh;
   max-width: none;
@@ -461,6 +469,15 @@ button {
   to {
     opacity: 1;
   }
+}
+
+/* Footer signature: the name set once at full width */
+.footer-mark {
+  font-size: clamp(3.5rem, 20.4vw, 21.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  padding-bottom: 0.12em;
 }
 
 /* Small pause control on looping videos */

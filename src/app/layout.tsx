@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
@@ -32,6 +32,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Core Courtier campaign portrait in an oxblood jacket" }],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ebe8e3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

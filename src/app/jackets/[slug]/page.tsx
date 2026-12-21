@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { INSTAGRAM_DM_URL, getJacket, jackets, whatsappOrderUrl } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
 import { JacketGallery } from "@/components/jacket-gallery";
+import { OrderSteps } from "@/components/order-steps";
 import { SITE_URL } from "@/data/site";
 
 export function generateStaticParams() {
@@ -99,6 +100,7 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
               Order on WhatsApp
             </a>
           </div>
+          <OrderSteps jacketName={jacket.name} className="md:col-span-12" />
         </div>
       </section>
 
@@ -113,7 +115,7 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-[var(--gutter)] py-3 md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-[var(--gutter)] pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <a href={whatsappOrderUrl(jacket)} target="_blank" rel="noopener noreferrer" className="btn btn-tone w-full">
           Order <span className="display name-italic text-lg">{jacket.name}</span>
         </a>

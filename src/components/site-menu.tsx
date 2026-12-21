@@ -53,7 +53,7 @@ export function SiteMenu() {
         <div className="flex min-h-full flex-col">
           <div className="shrink-0 border-b border-line">
           <div className="container-page flex h-16 items-center justify-between gap-6">
-            <Link href="/" onClick={close} className="wordmark text-[0.95rem] sm:text-base" aria-label="Core Courtier, home">
+            <Link href="/" onClick={close} translate="no" className="wordmark text-[0.95rem] sm:text-base" aria-label="Core Courtier, home">
               Core Courtier
             </Link>
             <button type="button" onClick={close} className="link-quiet min-h-11 text-[0.95rem]" autoFocus>
