@@ -11,6 +11,9 @@ const sections = [
   { href: "/#lookbook", label: "Lookbook" },
   { href: "/#craft", label: "Craft" },
   { href: "/#order", label: "How to order" },
+  { href: "/faq", label: "Questions" },
+  { href: "/delivery-and-returns", label: "Delivery and returns" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /** The header's Menu button and the full-screen menu it opens. */

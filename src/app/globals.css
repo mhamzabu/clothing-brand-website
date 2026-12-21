@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head and jacket index on columns 1 to 5, portrait on 6 to 12, unveiled once on load · motion: hero unveil, reveal-once on section heads, one scroll pattern (pinned lookbook, desktop), shared-element morph card to product · nav: wordmark left, three links · footer: wordmark over jacket links · posture: restrained, one oxblood band · signature: the campaign portrait with the printed wordmark, uncropped in the hero · photos: studio only (owner request) */
+/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head and jacket index on columns 1 to 5, portrait on 6 to 12, unveiled once on load · motion: hero unveil, reveal-once on section heads, one scroll pattern (pinned lookbook, desktop), shared-element morph card to product · nav: wordmark left, three links · footer: four-column shop footer by choice (wordmark with order button, jackets, help, find us) over a legal row, the conventional layout people look for to find contact and policies · posture: restrained, one oxblood band · signature: the campaign portrait with the printed wordmark, uncropped in the hero · photos: studio only (owner request) */
 /* Hallmark · pre-emit critique · weakest: every source photo is portrait 3:4, so wide screens use split layouts instead of full-bleed; fixed by pairing the image with the headline rather than stretching it */
 /* Hallmark · waive 9 · .wordmark class only, on the header and footer logo · the spaced capitals are the brand's own wordmark, not a label */
 @import "tailwindcss";
@@ -381,6 +381,36 @@ button {
 }
 .zoomable {
   cursor: zoom-in;
+}
+
+/* Help and policy pages */
+.info-body > h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin-top: 2.75rem;
+  text-wrap: balance;
+}
+.info-body > h2:first-child {
+  margin-top: 0;
+}
+.info-body > p {
+  margin-top: 0.9rem;
+  max-width: 65ch;
+  color: var(--ink-soft);
+}
+.info-body p a:not(.btn),
+.info-body dd a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 200ms var(--ease);
+}
+.info-body p a:not(.btn):hover,
+.info-body dd a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Full-screen site menu */
