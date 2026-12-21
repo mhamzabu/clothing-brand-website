@@ -1,0 +1,129 @@
+"use client";
+
+import Image from "next/image";
+import { ViewTransition, useCallback, useEffect, useRef, useState } from "react";
+import type { Jacket } from "@/data/jackets";
+
+/** Product gallery: tap any photo for a full-screen, swipeable view. */
+export function JacketGallery({ jacket }: { jacket: Jacket }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const count = jacket.shots.length;
+
+  const go = useCallback(
+    (i: number) => {
+      const t = track.current;
+      if (!t) return;
+      const next = Math.max(0, Math.min(count - 1, i));
+      t.scrollTo({ left: next * t.clientWidth, behavior: "smooth" });
+    },
+    [count],
+  );
+
+  function open(i: number) {
+    dialog.current?.showModal();
+    setIndex(i);
+    requestAnimationFrame(() => {
+      const t = track.current;
+      if (t) t.scrollTo({ left: i * t.clientWidth, behavior: "instant" });
+    });
+  }
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    function onKey(e: KeyboardEvent) {
+      if (!d?.open) return;
+      if (e.key === "ArrowRight") go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, index]);
+
+  function onScroll() {
+    const t = track.current;
+    if (t) setIndex(Math.round(t.scrollLeft / t.clientWidth));
+  }
+
+  return (
+    <>
+      <div className="grid gap-4 md:grid-cols-2">
+        {jacket.shots.map((shot, i) => {
+          const frame = (
+            <button
+              type="button"
+              onClick={() => open(i)}
+              aria-label={`View larger: ${shot.alt}`}
+              className={`zoomable relative block aspect-[3/4] w-full overflow-hidden bg-paper ${i === 0 ? "md:col-span-2" : ""}`}
+            >
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                placeholder="blur"
+                priority={i === 0}
+                sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
+                className="object-cover"
+              />
+            </button>
+          );
+          return i === 0 ? (
+            <ViewTransition key={shot.alt} name={`jacket-${jacket.slug}`} share="morph" default="none">
+              <div className="md:col-span-2">{frame}</div>
+            </ViewTransition>
+          ) : (
+            <div key={shot.alt}>{frame}</div>
+          );
+        })}
+      </div>
+
+      <dialog ref={dialog} className="lightbox" aria-label={`${jacket.name} photos`}>
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between px-[var(--gutter)] py-4">
+            <p className="text-sm" aria-live="polite">
+              <span className="display name-italic text-lg">{jacket.name}</span>
+              <span className="ml-3 text-paper/70">
+                {index + 1} of {count}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              className="btn btn-ghost-light min-h-11 px-5"
+              autoFocus
+            >
+              Close
+            </button>
+          </div>
+          <div ref={track} onScroll={onScroll} className="lightbox-track flex min-h-0 flex-1 overflow-x-auto">
+            {jacket.shots.map((shot) => (
+              <div key={shot.alt} className="relative h-full w-full shrink-0">
+                <Image src={shot.src} alt={shot.alt} fill sizes="100vw" quality={90} className="object-contain" />
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-center gap-3 py-4">
+            <button
+              type="button"
+              onClick={() => go(index - 1)}
+              disabled={index === 0}
+              className="btn btn-ghost-light min-h-11 px-5"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              disabled={index === count - 1}
+              className="btn btn-ghost-light min-h-11 px-5"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}

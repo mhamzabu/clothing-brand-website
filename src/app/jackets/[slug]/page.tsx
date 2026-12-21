@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INSTAGRAM_DM_URL, getJacket, jackets } from "@/data/jackets";
 import { JacketCard } from "@/components/jacket-card";
+import { JacketGallery } from "@/components/jacket-gallery";
 
 export function generateStaticParams() {
   return jackets.map((j) => ({ slug: j.slug }));
@@ -27,26 +27,11 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
   const others = jackets.filter((j) => j.slug !== jacket.slug).slice(0, 4);
 
   return (
-    <div className={`tone-${jacket.tone}`}>
+    <div className={`tone-${jacket.tone} pb-20 md:pb-0`}>
       <div className="bg-tone-tint">
       <div className="container-page grid gap-10 pt-6 pb-16 md:grid-cols-12 md:pt-8 md:pb-24">
-        <div className="grid gap-4 md:col-span-7 md:grid-cols-2">
-          {jacket.shots.map((shot, i) => (
-            <div
-              key={shot.alt}
-              className={`relative aspect-[3/4] overflow-hidden bg-paper ${i === 0 ? "md:col-span-2" : ""}`}
-            >
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                fill
-                placeholder="blur"
-                priority={i === 0}
-                sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 29vw, 100vw"}
-                className="object-cover"
-              />
-            </div>
-          ))}
+        <div className="md:col-span-7">
+          <JacketGallery jacket={jacket} />
         </div>
 
         <aside className="md:col-span-5">
@@ -54,7 +39,7 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
             <Link href="/#collection" className="link-quiet text-sm text-ink-soft">
               All jackets
             </Link>
-            <h1 className="display mt-6 text-[clamp(2.5rem,4.5vw,4rem)]">{jacket.name}</h1>
+            <h1 className="display name-italic mt-6 text-[clamp(2.75rem,5vw,4.5rem)]">{jacket.name}</h1>
             <p className="mt-3 text-lg">{jacket.type}</p>
             <p className="mt-4 flex items-center gap-3">
               <span aria-hidden className="inline-block size-5 bg-tone ring-1 ring-ink/15" />
@@ -86,7 +71,7 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
 
       <section className="bg-tone text-tone-ink">
         <div className="container-page grid gap-8 py-14 md:grid-cols-12 md:items-end md:py-20">
-          <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)] md:col-span-8">
+          <h2 data-reveal className="display name-italic text-[clamp(2.5rem,5.5vw,4.75rem)] md:col-span-8">
             {jacket.name}, in {jacket.colour.toLowerCase()}.
           </h2>
           <div className="md:col-span-4 md:text-right">
@@ -99,7 +84,7 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
 
       <section className="bg-paper">
         <div className="container-page py-16 md:py-24">
-          <h2 className="display text-[clamp(2rem,3.5vw,3rem)]">More jackets</h2>
+          <h2 data-reveal className="display text-[clamp(2rem,3.5vw,3rem)]">More jackets</h2>
           <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
             {others.map((j) => (
               <JacketCard key={j.slug} jacket={j} sizes="(min-width: 640px) 50vw, 100vw" />
@@ -107,6 +92,12 @@ export default async function JacketPage(props: PageProps<"/jackets/[slug]">) {
           </div>
         </div>
       </section>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-[var(--gutter)] py-3 md:hidden">
+        <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-tone w-full">
+          Order <span className="display name-italic text-lg">{jacket.name}</span>
+        </a>
+      </div>
     </div>
   );
 }

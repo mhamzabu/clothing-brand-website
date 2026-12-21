@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { INSTAGRAM_DM_URL } from "@/data/jackets";
+import { SiteMenu } from "@/components/site-menu";
 
 export function SiteHeader() {
   return (
@@ -9,15 +10,19 @@ export function SiteHeader() {
           Core Courtier
         </Link>
         <nav aria-label="Main" className="flex items-center gap-5 text-[0.95rem] sm:gap-8">
-          <Link href="/#collection" className="hidden sm:inline link-quiet">
+          <Link href="/#collection" className="hidden md:inline link-quiet">
             Collection
           </Link>
-          <Link href="/#craft" className="hidden sm:inline link-quiet">
+          <Link href="/#lookbook" className="hidden md:inline link-quiet">
+            Lookbook
+          </Link>
+          <Link href="/#craft" className="hidden md:inline link-quiet">
             Craft
           </Link>
           <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">
             Order
           </a>
+          <SiteMenu />
         </nav>
       </div>
     </header>

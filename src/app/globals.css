@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head on columns 1 to 5, portrait on 6 to 12 · nav: wordmark left, three links · footer: wordmark over jacket links · posture: restrained, one oxblood band · signature: the campaign portrait with the printed wordmark, uncropped in the hero · photos: studio only (owner request) */
+/* Hallmark · v2.0.0 · direction: custom (real brand, from its own Instagram, photos and campaign) · genre: editorial · shape: photographic catalogue · job: buy, by Instagram message · hero: split, head and jacket index on columns 1 to 5, portrait on 6 to 12, unveiled once on load · motion: hero unveil, reveal-once on section heads, one scroll pattern (pinned lookbook, desktop), shared-element morph card to product · nav: wordmark left, three links · footer: wordmark over jacket links · posture: restrained, one oxblood band · signature: the campaign portrait with the printed wordmark, uncropped in the hero · photos: studio only (owner request) */
 /* Hallmark · pre-emit critique · weakest: every source photo is portrait 3:4, so wide screens use split layouts instead of full-bleed; fixed by pairing the image with the headline rather than stretching it */
 /* Hallmark · waive 9 · .wordmark class only, on the header and footer logo · the spaced capitals are the brand's own wordmark, not a label */
 @import "tailwindcss";
@@ -217,7 +217,237 @@ button {
   scroll-snap-align: start;
 }
 
+/* Jacket names: the whole name in the display italic, as on the FW26 campaign */
+.name-italic {
+  font-style: italic;
+}
+
+/* Collection: the section takes on the tint of the jacket under the pointer */
+.collection {
+  background: var(--paper);
+  transition: background-color 600ms var(--ease);
+}
+.collection:has(.tone-oxblood:is(:hover, :focus-visible)) {
+  background: var(--oxblood-tint);
+}
+.collection:has(.tone-black:is(:hover, :focus-visible)) {
+  background: var(--black-tint);
+}
+.collection:has(.tone-navy:is(:hover, :focus-visible)) {
+  background: var(--navy-tint);
+}
+.collection:has(.tone-cognac:is(:hover, :focus-visible)) {
+  background: var(--cognac-tint);
+}
+
+/* Hero: the portrait unveils from the bottom up once, the head lines rise after it */
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-unveil {
+    animation: unveil 1400ms var(--ease) both;
+  }
+  .hero-unveil img {
+    animation: settle 2200ms var(--ease) both;
+  }
+  .hero-line {
+    display: block;
+    animation: rise 900ms var(--ease) both;
+    animation-delay: calc(500ms + var(--i, 0) * 120ms);
+  }
+}
+
+/* Section heads rise once as they come into view; visible without script */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms var(--ease),
+    transform 900ms var(--ease);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lookbook: on wide screens the section pins and vertical scroll moves the strip sideways.
+   Base is the native swipe strip; the pin exists only where scroll timelines are supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .lookbook {
+      height: 300svh;
+      view-timeline: --lookbook block;
+    }
+    .lookbook-pin {
+      position: sticky;
+      top: 4rem;
+      height: calc(100svh - 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lookbook .strip {
+      overflow: visible;
+      width: max-content;
+      animation: lookbook-slide linear both;
+      animation-timeline: --lookbook;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes lookbook-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+
+/* Card to product page: the photo morphs into the gallery's first image */
+::view-transition-group(.morph) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+/* Gallery lightbox */
+.lightbox {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+.lightbox::backdrop {
+  background: var(--ink);
+}
+.lightbox-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lightbox-track > * {
+  scroll-snap-align: center;
+}
+.btn-ghost-light {
+  border: 1px solid color-mix(in srgb, var(--paper) 40%, transparent);
+  color: var(--paper);
+}
+.btn-ghost-light:hover {
+  border-color: var(--paper);
+}
+.btn-ghost-light:active {
+  opacity: 0.8;
+}
+.btn-ghost-light:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.zoomable {
+  cursor: zoom-in;
+}
+
+/* Full-screen site menu */
+.site-menu {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+}
+.site-menu::backdrop {
+  background: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[open] {
+    animation: menu-in 450ms var(--ease) both;
+  }
+  .site-menu[open] .menu-item {
+    animation: rise 700ms var(--ease) both;
+    animation-delay: calc(120ms + var(--i, 0) * 70ms);
+  }
+  .menu-preview {
+    animation: menu-photo 600ms var(--ease) both;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes menu-photo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Small pause control on looping videos */
+.video-toggle {
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+  color: var(--paper);
+  transition: background-color 200ms var(--ease);
+}
+.video-toggle:hover {
+  background: var(--ink);
+}
+.video-toggle:active {
+  opacity: 0.85;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {
