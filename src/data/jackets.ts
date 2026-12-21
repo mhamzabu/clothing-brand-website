@@ -21,6 +21,10 @@ export type Jacket = {
   name: string;
   /** Plain description shown under the name. */
   type: string;
+  /** The jacket's colour, used to tint its page. Matches a .tone-* class in globals.css. */
+  tone: "oxblood" | "black" | "navy" | "cognac";
+  /** The colour's name, as shown on the page. */
+  colour: string;
   /** Only details that can be seen in the photos or were stated by the brand. */
   details: string[];
   note?: string;
@@ -35,6 +39,8 @@ export const jackets: Jacket[] = [
     slug: "the-regent",
     name: "The Regent",
     type: "Oxblood raglan jacket",
+    tone: "oxblood",
+    colour: "Oxblood",
     details: [
       "Deep oxblood finish",
       "Raglan sleeves",
@@ -51,6 +57,8 @@ export const jackets: Jacket[] = [
     slug: "the-baron",
     name: "The Baron",
     type: "Black raglan bomber",
+    tone: "black",
+    colour: "Black",
     details: [
       "Black, high-shine finish",
       "Raglan sleeves, relaxed fit",
@@ -68,6 +76,8 @@ export const jackets: Jacket[] = [
     slug: "the-admiral",
     name: "The Admiral",
     type: "Navy button bomber",
+    tone: "navy",
+    colour: "Navy",
     details: [
       "Deep navy",
       "Stand collar with button fastening",

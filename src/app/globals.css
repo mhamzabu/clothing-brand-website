@@ -12,6 +12,14 @@
   --oxblood: #5a2027;
   --oxblood-ink: #f3ece6;
   --oxblood-ink-hover: #faf6f2;
+  /* Per-jacket colours, taken from the jackets themselves */
+  --oxblood-tint: #efe5e2;
+  --black-deep: #1c1a18;
+  --black-tint: #e3e1dd;
+  --navy-deep: #1e2533;
+  --navy-tint: #e2e5ea;
+  --cognac-deep: #7a4a30;
+  --cognac-tint: #efe4da;
   --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
   --font-body: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --container: 1360px;
@@ -20,6 +28,9 @@
 }
 
 @theme inline {
+  --color-tone: var(--tone);
+  --color-tone-tint: var(--tone-tint);
+  --color-tone-ink: var(--tone-ink);
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);
@@ -34,6 +45,56 @@
 html,
 body {
   overflow-x: clip;
+}
+
+/* A jacket's colour: set one class on a wrapper, use bg-tone, bg-tone-tint, text-tone-ink */
+.tone-oxblood {
+  --tone: var(--oxblood);
+  --tone-tint: var(--oxblood-tint);
+  --tone-ink: var(--oxblood-ink);
+}
+.tone-black {
+  --tone: var(--black-deep);
+  --tone-tint: var(--black-tint);
+  --tone-ink: var(--oxblood-ink);
+}
+.tone-navy {
+  --tone: var(--navy-deep);
+  --tone-tint: var(--navy-tint);
+  --tone-ink: var(--oxblood-ink);
+}
+.tone-cognac {
+  --tone: var(--cognac-deep);
+  --tone-tint: var(--cognac-tint);
+  --tone-ink: var(--oxblood-ink);
+}
+
+.btn-tone {
+  background: var(--tone);
+  color: var(--tone-ink);
+}
+.btn-tone:hover {
+  opacity: 0.88;
+}
+.btn-tone:active {
+  opacity: 0.75;
+}
+.btn-on-tone {
+  background: var(--tone-ink);
+  color: var(--tone);
+}
+.btn-on-tone:hover {
+  background: var(--oxblood-ink-hover);
+}
+.btn-on-tone:active {
+  opacity: 0.85;
+}
+
+.card-name {
+  transition: color 200ms var(--ease);
+}
+.card:hover .card-name {
+  color: var(--tone);
 }
 
 body {
